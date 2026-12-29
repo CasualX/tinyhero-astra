@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="theme-color" content="#111527">
+	<link rel="icon" href="data:,">
+	<link rel="stylesheet" href="game.css">
+	<link rel="license" href="LICENSE">
+	<link rel="author" href="mike/CREDITS.md" title="Game asset credits and license">
+	<title>Tiny Hero</title>
+</head>
+<body>
+	<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+		<defs>
+			<g id="mouse-icon"><rect x="4" y="2" width="16" height="20" rx="7"/><path d="M4 11h16M12 2v3M12 9v2"/></g>
+		</defs>
+	</svg>
+	<canvas aria-label="Tiny Hero" tabindex="-1"></canvas>
+	<main id="launcher">
+		<div class="landscape" aria-hidden="true">
+			<div class="hero"></div>
+			<div class="bunny"><i></i></div>
+		</div>
+		<div class="setup">
+			<h1><img src="title.svg" alt="Tiny Hero"></h1>
+			<form id="settings">
+				<fieldset id="saved" hidden>
+					<legend>Saved game</legend>
+					<strong id="destination"></strong>
+					<div id="progress"></div>
+					<button id="start-over" type="button">Start over</button>
+				</fieldset>
+				<fieldset id="modes" aria-describedby="rules">
+					<legend>Difficulty</legend>
+					<div class="choices">
+						<label><input type="radio" name="difficulty" value="easy"><span>Easy</span></label>
+						<label><input type="radio" name="difficulty" value="normal" checked><span>Normal</span></label>
+						<label><input type="radio" name="difficulty" value="hard"><span>Hard</span></label>
+					</div>
+					<p id="rules" aria-live="polite"></p>
+				</fieldset>
+				<fieldset>
+					<legend>Controls</legend>
+					<div class="choices">
+						<label><input type="radio" name="scheme" value="keyboard" checked><span>
+							<svg viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="2"/><path d="M5 9h.1M9 9h.1M13 9h.1M17 9h.1M5 12h.1M9 12h.1M13 12h.1M17 12h.1M8 15h8"/></svg>
+							Keyboard</span></label>
+						<label><input type="radio" name="scheme" value="gamepad"><span>
+							<svg viewBox="0 0 24 24"><path d="M7 6h10q4 0 5 9t-6 1H8q-7 8-6-1T7 6ZM5 11h5M7.5 8.5v5M15 12h.1M18 10h.1"/></svg>
+							Gamepad</span></label>
+						<label><input type="radio" name="scheme" value="touch"><span>
+							<svg viewBox="0 0 24 24"><path d="M8 9a5 5 0 1 1 8 0M10 15V6a2 2 0 0 1 4 0v5l5 1q2 0 2 3l-1 6H9l-5-6q-1-3 2-3Z"/></svg>
+							Touch</span></label>
+					</div>
+				</fieldset>
+				<dl id="guide">
+					<div>
+						<dt>Move</dt>
+						<dd class="keyboard"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dd>
+						<dd class="gamepad" aria-hidden="true"><kbd>Left stick</kbd> or <kbd>D-pad</kbd></dd>
+						<dd class="touch" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#move-icon"/></svg> Left pad</dd>
+					</div>
+					<div>
+						<dt>Aim &amp; fire</dt>
+						<dd class="keyboard arrows">
+							<svg viewBox="0 0 24 24" role="img" aria-label="Left click"><title>Left click</title>
+								<use href="#mouse-icon"/><path class="highlight" d="M10 3Q5 3 5 10h5Z"/>
+							</svg>
+							or <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd>
+						</dd>
+						<dd class="gamepad" aria-hidden="true"><kbd>Right stick</kbd></dd>
+						<dd class="touch" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#aim-icon"/></svg> Right pad</dd>
+					</div>
+					<div>
+						<dt>Fire or confirm</dt>
+						<dd class="keyboard"><kbd>Space</kbd></dd>
+						<dd class="gamepad" aria-hidden="true"><kbd class="face a">A</kbd> or <kbd>RT</kbd></dd>
+						<dd class="touch" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#aim-icon"/></svg> Past 25%</dd>
+					</div>
+					<div>
+						<dt>Switch weapon</dt>
+						<dd class="keyboard">
+							<kbd>Q</kbd><kbd>E</kbd> or
+							<svg viewBox="0 0 24 24" role="img" aria-label="Mouse wheel"><title>Mouse wheel</title>
+								<use href="#mouse-icon"/><rect class="highlight" x="10.5" y="4" width="3" height="6" rx="1"/>
+							</svg>
+						</dd>
+						<dd class="gamepad" aria-hidden="true"><kbd class="face x">X</kbd><kbd class="face y">Y</kbd></dd>
+						<dd class="touch" aria-hidden="true"><svg viewBox="0 0 32 32" role="img" aria-label="Switch arrows"><use href="#cycle-icon"/></svg></dd>
+					</div>
+					<div>
+						<dt>Pause</dt>
+						<dd class="keyboard"><kbd>Enter</kbd> or <kbd>Esc</kbd></dd>
+						<dd class="gamepad" aria-hidden="true"><kbd>Select</kbd></dd>
+						<dd class="touch" aria-hidden="true"><svg viewBox="0 0 32 32" role="img" aria-label="Pause button"><use href="#pause-icon"/></svg></dd>
+					</div>
+					<div>
+						<dt>Map</dt>
+						<dd class="keyboard"><kbd>Tab</kbd></dd>
+						<dd class="gamepad" aria-hidden="true"><kbd>Start</kbd> or <kbd>RB</kbd></dd>
+						<dd class="touch" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#map-icon"/></svg> While paused</dd>
+					</div>
+				</dl>
+				<button id="start" type="submit" disabled>Loading…</button>
+			</form>
+		</div>
+		<dialog id="erase" aria-labelledby="erase-title" aria-describedby="erase-detail">
+			<h2 id="erase-title">Erase saved game?</h2>
+			<p id="erase-detail"></p>
+			<button id="keep" type="button" autofocus>Keep save</button>
+			<button id="delete" type="button">Erase save</button>
+		</dialog>
+	</main>
+	<div id="save-warning" role="alert" hidden></div>
+	<div id="tools">
+		<button id="mute" aria-label="Mute audio" title="Mute audio" aria-pressed="false">
+			<svg viewBox="0 0 32 32">
+				<path d="M5 12h5l7-6v20l-7-6H5z"/>
+				<path class="on" d="M22 12q4 4 0 8M26 8q7 8 0 16"/>
+				<path class="off" d="m22 13 6 6m-6 0 6-6"/>
+			</svg>
+		</button>
+		<button id="fullscreen" aria-label="Fullscreen" title="Fullscreen" hidden>
+			<svg viewBox="0 0 32 32">
+				<path class="on" d="M6 13V6h7M19 6h7v7M26 19v7h-7M13 26H6v-7"/>
+				<path class="off" d="M13 6v7H6M26 13h-7V6M19 26v-7h7M6 19h7v7"/>
+			</svg>
+		</button>
+	</div>
+	<output hidden></output>
+	<div id="touch" hidden>
+		<div id="move" class="pad" aria-label="Move">
+			<svg viewBox="0 0 32 32"><g id="move-icon"><path d="M12 8l4-4 4 4M12 24l4 4 4-4M8 12l-4 4 4 4M24 12l4 4-4 4"/></g></svg>
+		</div>
+		<button id="pause" aria-label="Pause">
+			<svg viewBox="0 0 32 32">
+				<g id="pause-icon"><path d="M12 9v14M20 9v14" stroke-width="4"/></g>
+				<path id="resume-icon" d="M11 7l14 9-14 9Z" fill="currentColor" stroke-width="2"/>
+			</svg>
+		</button>
+		<button id="map" aria-label="Toggle area map" aria-pressed="false">
+			<svg viewBox="0 0 32 32"><g id="map-icon"><path d="M4 8l8-3 8 3 8-3v19l-8 3-8-3-8 3zM12 5v19M20 8v19" stroke-width="2"/></g></svg>
+		</button>
+		<button id="cycle" aria-label="Next weapon">
+			<svg viewBox="0 0 32 32"><g id="cycle-icon"><path d="M6 11h20l-5-5M26 21H6l5 5"/></g></svg>
+		</button>
+		<div id="aim" class="pad" aria-label="Aim and fire">
+			<svg viewBox="0 0 32 32"><g id="aim-icon"><circle cx="16" cy="16" r="9"/><path d="M16 3v6M16 23v6M3 16h6M23 16h6"/></g></svg>
+		</div>
+	</div>
+	<script type="module" src="game.js"></script>
+</body>
+</html>

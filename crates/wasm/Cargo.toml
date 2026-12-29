@@ -1,0 +1,13 @@
+[package]
+name = "thwasm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+thplay.workspace = true
+cvmath.workspace = true
+shade = { workspace = true, features = ["webgl"] }

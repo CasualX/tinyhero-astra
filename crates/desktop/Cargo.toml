@@ -1,0 +1,19 @@
+[package]
+name = "tinyhero"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+thplay.workspace = true
+thcore.workspace = true
+shade = { workspace = true, features = ["gl"] }
+cvmath.workspace = true
+png = "0.17"
+glutin = "0.32"
+glutin-winit = "0.5"
+winit = "0.30"
+raw-window-handle = "0.6"
+gilrs = { version = "0.11", default-features = false, features = ["xinput"] }
+clap = "4.5"
+soloud = "1.1"

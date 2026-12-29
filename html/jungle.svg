@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 270" preserveAspectRatio="none" shape-rendering="crispEdges">
+	<defs>
+		<linearGradient id="sky" x2="0" y2="1">
+			<stop stop-color="#302462"/><stop offset=".26" stop-color="#9956a1"/>
+			<stop offset=".48" stop-color="#ff817c"/><stop offset=".66" stop-color="#ffca78"/>
+			<stop offset=".84" stop-color="#ffe4a0"/>
+		</linearGradient>
+		<linearGradient id="cloud" x2="0" y2="1">
+			<stop stop-color="#d15c91"/><stop offset=".8" stop-color="#ff957e"/><stop offset="1" stop-color="#ffbc85"/>
+		</linearGradient>
+		<path id="bank" d="M0 21h7v-2h10v-2h8v-4h5v-2h9V8h5V5h3V2h7V0h13v2h6v5h5v6h6v-2h8v2h5v4h13v2h9v2z"/>
+		<path id="spark" d="M2 0h1v2h2v1H3v2H2V3H0V2h2z"/>
+		<pattern id="stars" width="147" height="73" patternUnits="userSpaceOnUse" fill="#ffebce">
+			<use xlink:href="#spark" x="31" y="20"/><use xlink:href="#spark" x="113" y="51"/>
+			<path d="M4 13h1v1H4zM48 44h1v1h-1zM98 14h1v1h-1zM76 26h1v1h-1zM69 54h1v1h-1zM126 7h1v1h-1zM3 62h1v1H3zM124 38h1v1h-1z"/>
+		</pattern>
+		<path id="frond" d="M0 0v-4h4v-3h5v-2h12v2h5v3h4v3h2v6h-3V2h-3V0h-3v-2h-3v4h-1v-5h-5v1h-4v-2H8v3H5v1z"/>
+		<g id="palm">
+			<path d="M0 0h4v9h3v11h3v13h2v17h2v28H3V52h1V34H3V22H2V11H0Z"/>
+			<use xlink:href="#frond" transform="rotate(-36)"/><use xlink:href="#frond" transform="rotate(12)"/>
+			<use xlink:href="#frond" transform="rotate(58) scale(.8)"/>
+			<use xlink:href="#frond" transform="scale(-1 1) rotate(-19)"/>
+			<use xlink:href="#frond" transform="scale(-1 1) rotate(25)"/>
+			<use xlink:href="#frond" transform="scale(-1 1) rotate(66) scale(.8)"/>
+		</g>
+		<path id="leaves" d="M0 30V12h3v2h2v3h2v3h2v-8H7V7H5V1h4v3h4v4h2v6h2V5h3V2h5v6h-2v5h-2v6h3v-5h4v-3h5v5h-3v5h-3v4h-2v5z"/>
+		<pattern id="forest" width="106" height="52" patternUnits="userSpaceOnUse" y="179">
+			<path fill="#373366" d="M0 15h8v-4h5V9h12v3h5v5h7v4h6v-2h5v-4h9v-2h8v3h4v4h5v-8h4V8h6V6h9v2h7v4h6v40H0z"/>
+			<g fill="#23204f">
+				<use xlink:href="#leaves" x="24" y="23"/><use xlink:href="#leaves" x="80" y="18"/>
+				<path d="M0 36h5v-6h10v-5h9v3h8v7h20v-3h11v-4h8v-3h6v2h7v3h7v5h15v17H0z"/>
+			</g>
+		</pattern>
+		<pattern id="ground" width="60" height="48" y="221" patternUnits="userSpaceOnUse">
+			<path fill="#231832" d="M0 0h60v48H0z"/>
+			<path fill="#482044" d="M0 4h60v13h-4v5h-6v10h-5V21h-6v-4h-6v5h-4v4h-6v-8h-7v8h-5v5H7V20H0zM31 32h6v6h-6zM17 37h4v4h-4z"/>
+			<path fill="#743450" d="M0 4h60v8h-9v5h-6v-4h-9v-2h-7v4h-6v-3h-9v8h-4v-6H0zM23 18h4v4h-4zM51 18h3v3h-3z"/>
+			<path fill="#126455" d="M0 0h60v7H50v3h-8V7h-5v5h-5V8h-8v2h-7V8h-7v3H4V8H0z"/>
+			<path fill="#4ab45e" d="M0 0h60v5H49v2h-6V4H32v2H18V4h-3v3H7V5H0z"/>
+			<path fill="#bcdf62" d="M0 0h60v2H43v1H31V2H16v1H9V2H0z"/>
+		</pattern>
+	</defs>
+	<path fill="url(#sky)" d="M0 0h480v270H0z"/>
+	<path fill="url(#stars)" d="M0 0h480v82H0z"/>
+	<g fill="url(#cloud)">
+		<use xlink:href="#bank" x="-27" y="66"/><use xlink:href="#bank" x="66" y="90"/>
+		<use xlink:href="#bank" x="304" y="69"/><use xlink:href="#bank" x="407" y="101"/>
+		<use xlink:href="#bank" x="-45" y="119"/><use xlink:href="#bank" x="299" y="123"/>
+	</g>
+	<path fill="#ffb38b" d="M58 91h23v1H58zM72 85h34v2H72zM14 110h37v1H14zM398 95h42v1h-42zM336 117h58v2h-58zM97 130h46v2H97z"/>
+	<path fill="#fff0a5" d="M388 127h18v2h6v3h4v3h3v5h3v6h2v15h-2v7h-4v5h-4v3h-35v-4h-4v-4h-3v-7h-2v-15h2v-6h3v-5h3v-3h4v-3h6z"/>
+	<path fill="#ffbc86" d="M357 152h54v2h-54zM383 159h59v2h-59zM369 166h56v3h-56z"/>
+	<path fill="#c15f81" d="M0 155h24v-4h8v-9h9v-7h6v-4h5v-7h5v-11h4v-8h19v7h4v11h6v7h4v6h9v7h9v5h8v5h15v7h213v-8h10v7h15v8h29v-7h18v-6h12v-8h12v-7h13v-10h23v90H0z"/>
+	<path fill="#ff9378" d="M63 105h17v7h4v11h6v7h4v6h9v7h9v5h-10v-4h-8v-5h-6v-5h-6v-8h-4v-11h-4v-6H63z"/>
+	<path fill="#874475" d="M0 143h22v7h10v6h8v5h19v-5h9v-6h7v-6h6v-4h9v6h9v8h5v4h12v6h7v4h9v6h215v-12h14v8h12v5h37v-5h9v-4h8v-6h11v-6h7v-8h8v-6h27v90H0z"/>
+	<g fill="#553870">
+		<path d="M0 166h12v-4h12v7h9v6h19v4h13v5h31v-5h14v-5h9v-4h7v-5h8v-5h13v-6h17v11h15v8h176v5h14v6h33v-4h12v-5h15v-5h20v-7h16v-7h15v-7h10v76H0z"/>
+		<use xlink:href="#palm" transform="translate(109 162) scale(.49 .55)"/>
+		<use xlink:href="#palm" transform="translate(358 151) scale(-.58 .65)"/>
+	</g>
+	<path fill="url(#forest)" d="M0 179h480v51H0z"/>
+	<g fill="#251e4c">
+		<use xlink:href="#palm" transform="translate(16 116) scale(1.34 1.48)"/>
+		<use xlink:href="#palm" transform="translate(463 98) scale(-1.65 1.7)"/>
+		<use xlink:href="#palm" transform="translate(437 154) scale(.74 .9)"/>
+	</g>
+	<g fill="#11505a">
+		<use xlink:href="#leaves" transform="translate(0 178) scale(1.5)"/>
+		<use xlink:href="#leaves" transform="translate(144 192) scale(-1 1)"/>
+		<use xlink:href="#leaves" transform="translate(357 187) scale(1.13)"/>
+		<use xlink:href="#leaves" transform="translate(480 168) scale(-1.65 1.8)"/>
+	</g>
+	<g fill="#17836a">
+		<use xlink:href="#leaves" x="29" y="193"/><use xlink:href="#leaves" x="426" y="194"/>
+	</g>
+	<path fill="url(#ground)" d="M0 221h480v48H0z"/>
+	<path fill="#231832" d="M0 268h480v2H0z"/>
+	<g fill="#17132e">
+		<use xlink:href="#leaves" transform="translate(-19 203) scale(2.4)"/>
+		<use xlink:href="#leaves" transform="translate(500 204) scale(-2.6 2.4)"/>
+		<use xlink:href="#leaves" transform="translate(432 239) scale(1.4)"/>
+		<use xlink:href="#leaves" transform="translate(59 244) scale(1.3)"/>
+	</g>
+</svg>
